@@ -19,7 +19,7 @@ define( 'PMB_VERSION', '1.0.0' );
 define( 'PMB_FILE', __FILE__ );
 define( 'PMB_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PMB_URL', plugin_dir_url( __FILE__ ) );
-define( 'PMB_THEME', 'paulomaeda' );
+define( 'PMB_THEME', 'paulomaeda-blog' );
 
 /*
  * O tema fica dentro do plugin (pasta /themes). Registrando o diretório,

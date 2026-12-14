@@ -4,7 +4,7 @@ Plugin para o blog [paulomaeda.com](https://paulomaeda.com) com um **tema modern
 
 ## O que vem incluído
 
-**Tema "Paulo Maeda"** (fica em `themes/paulomaeda`, registrado pelo plugin)
+**Tema "Paulo Maeda Blog"** (fica em `themes/paulomaeda-blog`, registrado pelo plugin)
 
 | Página | Template | O que mostra |
 |---|---|---|
@@ -33,7 +33,7 @@ Também: modo claro/escuro (segue o sistema e tem botão), menu mobile em tela c
 
 1. No GitHub, clique em **Code → Download ZIP**.
 2. No WordPress: **Plugins → Adicionar novo → Enviar plugin**, escolha o ZIP e ative.
-3. Aparecerá um aviso **"Ativar tema"** no painel — clique nele (ou vá em **Aparência → Temas** e ative "Paulo Maeda").
+3. Aparecerá um aviso **"Ativar tema"** no painel — clique nele (ou vá em **Aparência → Temas** e ative "Paulo Maeda Blog").
 
 > O tema mora dentro do plugin: se o plugin for desativado, o WordPress volta para o tema padrão.
 
@@ -69,7 +69,7 @@ includes/
   autoblog.php           # ajustes para posts automáticos
   contact.php            # formulário [pm_contato]
   seo.php                # meta tags, Open Graph e JSON-LD
-themes/paulomaeda/       # o tema
+themes/paulomaeda-blog/      # o tema
   style.css              # todo o CSS (mobile first)
   assets/js/main.js      # menu, modo escuro, progresso de leitura, copiar link
   ...templates
