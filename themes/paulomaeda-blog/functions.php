@@ -7,10 +7,19 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! function_exists( 'pmb_icon' ) ) {
-	// Segurança: se o tema for copiado para fora do plugin, carrega os helpers mínimos.
-	$pm_helpers = dirname( __DIR__, 2 ) . '/includes/helpers.php';
-	if ( file_exists( $pm_helpers ) ) {
-		require_once $pm_helpers;
+	// Segurança: se o plugin estiver desativado, carrega os helpers dele mesmo assim.
+	foreach ( array( dirname( __DIR__, 2 ) . '/includes/helpers.php', WP_PLUGIN_DIR . '/paulomaeda-blog/includes/helpers.php' ) as $pm_helpers ) {
+		if ( file_exists( $pm_helpers ) ) {
+			require_once $pm_helpers;
+			break;
+		}
+	}
+}
+
+if ( ! function_exists( 'pmb_contact_recipient' ) ) {
+	function pmb_contact_recipient() {
+		$email = get_theme_mod( 'pm_contact_email', '' );
+		return is_email( $email ) ? $email : get_option( 'admin_email' );
 	}
 }
 

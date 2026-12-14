@@ -24,8 +24,11 @@ define( 'PMB_THEME', 'paulomaeda-blog' );
 /*
  * O tema fica dentro do plugin (pasta /themes). Registrando o diretório,
  * ele aparece em Aparência > Temas como qualquer outro tema.
+ * Se uma cópia do tema já estiver em wp-content/themes, ela é usada no lugar.
  */
-register_theme_directory( PMB_DIR . 'themes' );
+if ( ! is_dir( WP_CONTENT_DIR . '/themes/' . PMB_THEME ) ) {
+	register_theme_directory( PMB_DIR . 'themes' );
+}
 
 require_once PMB_DIR . 'includes/setup.php';
 require_once PMB_DIR . 'includes/helpers.php';
