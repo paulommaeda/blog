@@ -1,6 +1,6 @@
 <?php
 /**
- * Página inicial: apresentação + post em destaque + últimos posts + categorias.
+ * Página inicial: abre direto nos posts (destaque + últimos posts) + categorias.
  */
 
 get_header();
@@ -8,34 +8,20 @@ get_header();
 $pm_posts = new WP_Query(
 	array(
 		'post_type'           => 'post',
-		'posts_per_page'      => 7,
+		'posts_per_page'      => 10,
 		'ignore_sticky_posts' => false,
 		'no_found_rows'       => true,
 	)
 );
 
 $pm_blog_url = get_option( 'page_for_posts' ) ? get_permalink( get_option( 'page_for_posts' ) ) : home_url( '/' );
-$pm_about    = get_page_by_path( 'sobre' );
 $pm_contact  = get_page_by_path( 'contato' );
 ?>
 
-<section class="hero">
-	<div class="container hero__inner">
-		<p class="kicker"><?php echo esc_html( get_theme_mod( 'pm_hero_kicker', 'Blog pessoal' ) ); ?></p>
-		<h1 class="hero__title"><?php echo esc_html( get_theme_mod( 'pm_hero_title', 'Olá, eu sou o Paulo Maeda.' ) ); ?></h1>
-		<p class="hero__text"><?php echo esc_html( get_theme_mod( 'pm_hero_text', 'Escrevo sobre tecnologia, educação, carreira e as ideias que encontro pelo caminho.' ) ); ?></p>
-		<div class="hero__actions">
-			<a class="button" href="<?php echo esc_url( $pm_blog_url ); ?>">Ler o blog <?php echo pmb_icon( 'arrow' ); // phpcs:ignore ?></a>
-			<?php if ( $pm_about ) : ?>
-				<a class="button button--ghost" href="<?php echo esc_url( get_permalink( $pm_about ) ); ?>">Sobre mim</a>
-			<?php endif; ?>
-		</div>
-		<?php pm_social_list( 'social social--hero' ); ?>
-	</div>
-</section>
+<h1 class="screen-reader-text"><?php bloginfo( 'name' ); ?></h1>
 
 <?php if ( $pm_posts->have_posts() ) : ?>
-	<section class="section">
+	<section class="section section--first">
 		<div class="container">
 			<?php
 			$pm_posts->the_post();

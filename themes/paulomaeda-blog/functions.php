@@ -115,60 +115,6 @@ add_action(
 add_action(
 	'customize_register',
 	function ( $wp_customize ) {
-		$wp_customize->add_section(
-			'pm_home',
-			array(
-				'title'    => 'Página inicial',
-				'priority' => 30,
-			)
-		);
-
-		$wp_customize->add_setting(
-			'pm_hero_kicker',
-			array(
-				'default'           => 'Blog pessoal',
-				'sanitize_callback' => 'sanitize_text_field',
-			)
-		);
-		$wp_customize->add_control(
-			'pm_hero_kicker',
-			array(
-				'label'   => 'Chamada acima do título',
-				'section' => 'pm_home',
-			)
-		);
-
-		$wp_customize->add_setting(
-			'pm_hero_title',
-			array(
-				'default'           => 'Olá, eu sou o Paulo Maeda.',
-				'sanitize_callback' => 'sanitize_text_field',
-			)
-		);
-		$wp_customize->add_control(
-			'pm_hero_title',
-			array(
-				'label'   => 'Título de destaque',
-				'section' => 'pm_home',
-			)
-		);
-
-		$wp_customize->add_setting(
-			'pm_hero_text',
-			array(
-				'default'           => 'Escrevo sobre tecnologia, educação, carreira e as ideias que encontro pelo caminho.',
-				'sanitize_callback' => 'sanitize_textarea_field',
-			)
-		);
-		$wp_customize->add_control(
-			'pm_hero_text',
-			array(
-				'label'   => 'Texto de apresentação',
-				'section' => 'pm_home',
-				'type'    => 'textarea',
-			)
-		);
-
 		$wp_customize->add_setting(
 			'pm_accent',
 			array(

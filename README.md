@@ -8,7 +8,7 @@ Plugin para o blog [paulomaeda.com](https://paulomaeda.com) com um **tema modern
 
 | Página | Template | O que mostra |
 |---|---|---|
-| Início | `front-page.php` | Apresentação, post em destaque, posts recentes, categorias e chamada para contato |
+| Início | `front-page.php` | Abre direto nos posts: post em destaque, posts recentes, categorias e chamada para contato |
 | Blog | `home.php` | Todos os posts em grade, com paginação |
 | Sobre | `page-sobre.php` | Foto (imagem destacada da página), texto, redes sociais e últimos posts |
 | Contato | `page-contato.php` | Formulário de contato + canais (e-mail e redes) |
@@ -43,7 +43,6 @@ Em **Aparência → Personalizar**:
 
 - **Identidade do site**: logo, título, descrição e ícone.
 - **Cores → Cor de destaque**: muda a cor principal do tema inteiro.
-- **Página inicial**: chamada, título e texto de apresentação.
 - **Redes sociais e contato**: e-mail que recebe o formulário, mostrar ou não esse e-mail, e links de GitHub, LinkedIn, Instagram, X e YouTube.
 
 Outras dicas:

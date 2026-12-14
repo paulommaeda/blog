@@ -932,3 +932,7 @@ input:focus, textarea:focus, select:focus {
 	.site-footer__social { justify-content: flex-end; }
 	.footer-widgets { grid-template-columns: repeat(3, 1fr); }
 }
+
+/* Home sem introdução: o primeiro bloco de posts encosta no cabeçalho */
+.section--first { padding-top: 1.25rem; }
+@media (min-width: 960px) { .section--first { padding-top: 2.5rem; } }
