@@ -1,0 +1,11 @@
+/* Estilos do editor de blocos, para aproximar a pré-visualização do site. */
+body {
+	font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+	font-size: 1.075rem;
+	line-height: 1.8;
+	color: #16181d;
+}
+h1, h2, h3, h4 { line-height: 1.2; letter-spacing: -0.02em; font-weight: 750; }
+a { color: #ff5a36; }
+blockquote { border-left: 3px solid #ff5a36; padding-left: 1.25rem; font-style: italic; }
+pre { background: #12141a; color: #e6e8ee; padding: 1rem 1.25rem; border-radius: 10px; }
