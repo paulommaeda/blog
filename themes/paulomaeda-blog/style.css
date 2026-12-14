@@ -241,10 +241,18 @@ input[type="submit"]:hover { color: var(--accent-contrast); filter: brightness(1
 	position: sticky;
 	top: 0;
 	z-index: 50;
+	border-bottom: 1px solid var(--border);
+}
+/* O desfoque fica num pseudo-elemento: backdrop-filter no próprio header
+   prenderia o menu mobile (position: fixed) dentro dele. */
+.site-header::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
 	background: color-mix(in srgb, var(--bg) 85%, transparent);
 	backdrop-filter: saturate(180%) blur(14px);
 	-webkit-backdrop-filter: saturate(180%) blur(14px);
-	border-bottom: 1px solid var(--border);
 }
 .admin-bar .site-header { top: 46px; }
 @media (min-width: 783px) { .admin-bar .site-header { top: 32px; } }
