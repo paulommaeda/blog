@@ -675,7 +675,7 @@ input[type="submit"]:hover { color: var(--accent-contrast); filter: brightness(1
 	border-radius: calc(var(--radius) * 1.5);
 	box-shadow: var(--shadow);
 }
-.about__avatar { aspect-ratio: 1; border-radius: 999px; max-width: 200px; }
+.about__photo .about__avatar { aspect-ratio: 1; border-radius: 999px; max-width: 200px; }
 .about__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 2rem; }
 
 /* ==========================================================================
