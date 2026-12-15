@@ -231,15 +231,58 @@ function pm_post_category( $post = null ) {
 /**
  * Data + tempo de leitura.
  */
-function pm_post_meta( $post = null ) {
-	$post = get_post( $post );
+function pm_post_meta( $post = null, $show_updated = false ) {
+	$post     = get_post( $post );
+	$modified = (int) get_post_modified_time( 'U', true, $post );
+	$updated  = $show_updated && $modified - (int) get_post_time( 'U', true, $post ) > DAY_IN_SECONDS;
 	?>
 	<div class="meta">
 		<time datetime="<?php echo esc_attr( get_the_date( 'c', $post ) ); ?>"><?php echo esc_html( get_the_date( '', $post ) ); ?></time>
+		<?php if ( $updated ) : ?>
+			<span class="meta__sep" aria-hidden="true">·</span>
+			<span>Atualizado em <time datetime="<?php echo esc_attr( get_the_modified_date( 'c', $post ) ); ?>"><?php echo esc_html( get_the_modified_date( '', $post ) ); ?></time></span>
+		<?php endif; ?>
 		<span class="meta__sep" aria-hidden="true">·</span>
 		<span><?php echo pmb_icon( 'clock' ); // phpcs:ignore ?> <?php echo esc_html( pmb_reading_time( $post ) ); ?> min de leitura</span>
 	</div>
 	<?php
+}
+
+/**
+ * Nome do autor com link para a página Sobre (rel="author").
+ */
+function pm_author_link( $class = '' ) {
+	$name  = function_exists( 'pmb_person_name' ) ? pmb_person_name() : get_the_author();
+	$about = get_page_by_path( 'sobre' );
+	if ( $about ) {
+		printf( '<a class="%s" href="%s" rel="author">%s</a>', esc_attr( $class ), esc_url( get_permalink( $about ) ), esc_html( $name ) );
+	} else {
+		printf( '<span class="%s">%s</span>', esc_attr( $class ), esc_html( $name ) );
+	}
+}
+
+/**
+ * Trilha de navegação visível (mesmos dados do JSON-LD).
+ */
+function pm_breadcrumbs() {
+	if ( ! function_exists( 'pmb_breadcrumbs' ) ) {
+		pm_post_category();
+		return;
+	}
+	$items = pmb_breadcrumbs();
+	if ( count( $items ) < 2 ) {
+		return;
+	}
+	echo '<nav class="breadcrumbs" aria-label="Trilha de navegação"><ol>';
+	$last = count( $items ) - 1;
+	foreach ( $items as $i => $item ) {
+		if ( $i === $last ) {
+			printf( '<li aria-current="page"><span>%s</span></li>', esc_html( $item['name'] ) );
+		} else {
+			printf( '<li><a href="%s">%s</a></li>', esc_url( $item['url'] ), esc_html( $item['name'] ) );
+		}
+	}
+	echo '</ol></nav>';
 }
 
 /**

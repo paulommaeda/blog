@@ -936,3 +936,15 @@ input:focus, textarea:focus, select:focus {
 /* Home sem introdução: o primeiro bloco de posts encosta no cabeçalho */
 .section--first { padding-top: 1.25rem; }
 @media (min-width: 960px) { .section--first { padding-top: 2.5rem; } }
+
+/* Trilha de navegação */
+.breadcrumbs { margin-bottom: 1rem; font-size: .85rem; color: var(--text-soft); }
+.breadcrumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem .5rem; }
+.breadcrumbs li { display: inline-flex; align-items: center; gap: .5rem; min-width: 0; }
+.breadcrumbs li + li::before { content: "›"; color: var(--border); font-weight: 700; }
+.breadcrumbs a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs [aria-current] span { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; max-width: 40ch; }
+@media (min-width: 960px) { .entry__head .breadcrumbs ol { justify-content: center; } }
+a.entry__author { color: var(--text); text-decoration: none; }
+a.entry__author:hover { color: var(--accent); }

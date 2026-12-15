@@ -22,7 +22,20 @@ Também: modo claro/escuro (segue o sistema e tem botão), menu mobile em tela c
 
 - Na ativação, cria as páginas **Início**, **Blog**, **Sobre** e **Contato** (se ainda não existirem) e define Início como página inicial e Blog como página de posts.
 - Formulário de contato `[pm_contato]` com nonce, honeypot anti-spam e limite de 1 envio por minuto por IP. Envia via `wp_mail`.
-- SEO básico: meta description, Open Graph, Twitter Card e JSON-LD (`BlogPosting`). Desliga sozinho se Yoast, Rank Math, SEOPress ou AIOSEO estiverem ativos.
+- **SEO técnico** (desliga sozinho se Yoast, Rank Math, SEOPress ou AIOSEO estiverem ativos):
+  - meta description, canonical, Open Graph e Twitter Card completos;
+  - dados estruturados em `@graph`: WebSite (com busca), Person, WebPage/CollectionPage/AboutPage/ContactPage, BreadcrumbList, BlogPosting e ItemList;
+  - imagem de compartilhamento em JPEG 1200×630 gerada da imagem destacada (WebP/AVIF não aparecem no WhatsApp e LinkedIn);
+  - `noindex` em busca, datas e anexos; arquivo de autor redireciona para a página Sobre;
+  - sitemap com data de atualização e sem a lista de usuários;
+  - texto alternativo automático em imagens sem `alt`;
+  - trilha de navegação visível, data de atualização e autor com `rel="author"` nos posts.
+- **Preparado para IAs (ChatGPT, Gemini, Claude, Perplexity)**:
+  - `/llms.txt`: resumo do site no padrão llmstxt.org (substitui o do Hostinger Tools);
+  - `/llms-full.txt`: texto integral dos posts recentes em Markdown;
+  - versão Markdown de cada post: acrescente `.md` ao endereço (ex.: `/meu-post.md`);
+  - `robots.txt` liberando os robôs de busca das IAs, com opção de bloquear os de treinamento;
+  - IndexNow: avisa Bing e outros buscadores na hora em que um post é publicado.
 - **Compatível com o Autoblog** (ou qualquer publicação automática):
   - Post sem imagem destacada → usa a primeira imagem da biblioteca de mídia encontrada no conteúdo como destacada.
   - Se a imagem do conteúdo for externa, ela é usada no card mesmo assim; se não houver imagem, o card mostra um gradiente com a inicial do título.
@@ -38,6 +51,8 @@ Também: modo claro/escuro (segue o sistema e tem botão), menu mobile em tela c
 > O tema mora dentro do plugin: se o plugin for desativado, o WordPress volta para o tema padrão.
 
 ## Configuração
+
+**SEO e IA** (Aparência → Personalizar → SEO e IA): descrição do site, frase da página inicial, seu nome, cargo e mini biografia, imagem padrão de compartilhamento, código do Bing e a opção de permitir treinamento de IAs.
 
 Em **Aparência → Personalizar**:
 
@@ -67,7 +82,8 @@ includes/
   helpers.php            # tempo de leitura, resumo, imagem do post, ícones SVG
   autoblog.php           # ajustes para posts automáticos
   contact.php            # formulário [pm_contato]
-  seo.php                # meta tags, Open Graph e JSON-LD
+  seo.php                # meta tags, Open Graph, JSON-LD, robots.txt, sitemap
+  llms.php               # llms.txt, llms-full.txt, Markdown dos posts, IndexNow
 themes/paulomaeda-blog/      # o tema
   style.css              # todo o CSS (mobile first)
   assets/js/main.js      # menu, modo escuro, progresso de leitura, copiar link

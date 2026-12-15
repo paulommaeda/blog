@@ -15,7 +15,7 @@ while ( have_posts() ) :
 
 	<article <?php post_class( 'entry' ); ?>>
 		<header class="entry__head container container--narrow">
-			<?php pm_post_category(); ?>
+			<?php pm_breadcrumbs(); ?>
 			<h1 class="entry__title"><?php the_title(); ?></h1>
 			<?php if ( has_excerpt() ) : ?>
 				<p class="entry__lead"><?php echo esc_html( get_the_excerpt() ); ?></p>
@@ -23,8 +23,8 @@ while ( have_posts() ) :
 			<div class="entry__byline">
 				<?php echo get_avatar( get_the_author_meta( 'ID' ), 40, '', '', array( 'class' => 'avatar' ) ); ?>
 				<div>
-					<span class="entry__author"><?php the_author(); ?></span>
-					<?php pm_post_meta(); ?>
+					<?php pm_author_link( 'entry__author' ); ?>
+					<?php pm_post_meta( null, true ); ?>
 				</div>
 			</div>
 		</header>
@@ -78,7 +78,7 @@ while ( have_posts() ) :
 			<div class="author-box">
 				<?php echo get_avatar( get_the_author_meta( 'ID' ), 72, '', '', array( 'class' => 'avatar' ) ); ?>
 				<div>
-					<p class="author-box__name"><?php the_author(); ?></p>
+					<p class="author-box__name"><?php echo esc_html( function_exists( 'pmb_person_name' ) ? pmb_person_name() : get_the_author() ); ?></p>
 					<?php if ( $pm_bio ) : ?>
 						<p><?php echo esc_html( $pm_bio ); ?></p>
 					<?php endif; ?>
