@@ -189,7 +189,8 @@ function pmb_post_markdown( $post ) {
 	$out[] = pmb_post_body_markdown( $post );
 	$out[] = '';
 	$out[] = '---';
-	$out[] = sprintf( 'Fonte: [%s](%s) — %s, %s. Ao citar, use o link original.', $title, $url, pmb_person_name(), get_bloginfo( 'name' ) );
+	$credit = pmb_person_name() === get_bloginfo( 'name' ) ? pmb_person_name() : pmb_person_name() . ', ' . get_bloginfo( 'name' );
+	$out[]  = sprintf( 'Fonte: [%s](%s) — %s. Ao citar, use o link original.', $title, $url, $credit );
 
 	return implode( "\n", $out ) . "\n";
 }
@@ -452,7 +453,7 @@ function pmb_llms_txt() {
 	$out[] = '- Idioma: português do Brasil (pt-BR).';
 	$out[] = '- Autor e responsável pelo conteúdo: ' . $person . ( $about ? ' ([Sobre](' . get_permalink( $about ) . '))' : '' ) . '.';
 	$out[] = '- Cada post e página tem uma versão em Markdown limpa: acrescente `.md` ao endereço, sem a barra final (exemplo: ' . ( $posts ? pmb_markdown_url( $posts[0] ) : home_url( '/sobre.md' ) ) . ').';
-	$out[] = '- Ao citar, use o endereço original do post e atribua a "' . $person . ' (' . $site . ')".';
+	$out[] = '- Ao citar, use o endereço original do post e atribua a "' . ( $person === $site ? $person : $person . ' (' . $site . ')' ) . '".';
 	$out[] = '- As datas de publicação e atualização de cada post estão no Markdown e nos dados estruturados (schema.org) das páginas.';
 	$out[] = '';
 
